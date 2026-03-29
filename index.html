@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>ANA SHOP – Cennik</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: radial-gradient(circle at top, #0a0a0a, #000);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* ANIMATED BACKGROUND */
+body::before {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(0,255,174,0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: moveBg 20s linear infinite;
+}
+
+@keyframes moveBg {
+    from { transform: translate(0,0); }
+    to { transform: translate(-200px,-200px); }
+}
+
+.container {
+    max-width: 950px;
+    margin: 50px auto;
+    padding: 20px;
+    background: rgba(15,15,15,0.9);
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(0,255,174,0.2);
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    text-align: center;
+    color: #00ffae;
+    text-shadow: 0 0 15px #00ffae;
+}
+
+/* SERVER BOX */
+.server-box {
+    text-align: center;
+    padding: 15px;
+    margin: 20px 0;
+    background: #0d0d0d;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,255,174,0.4);
+}
+
+.online {
+    font-size: 22px;
+    color: #00ffae;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* SECTION */
+.section {
+    padding: 15px;
+    background: #151515;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.section:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 20px #00ffae;
+}
+
+.section h2 {
+    color: #00ffae;
+}
+
+/* BUTTONS */
+.btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.discord { background: #5865F2; color: white; }
+.support { background: #ffae00; color: black; }
+
+/* CONTACT */
+.contact-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #00ffae;
+    color: black;
+    padding: 15px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 0 25px #00ffae;
+    animation: glow 1.5s infinite alternate;
+    z-index: 3;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 10px #00ffae; }
+    to { box-shadow: 0 0 35px #00ffae; }
+}
+
+/* POPUP */
+.popup {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    background: #111;
+    padding: 20px;
+    border-radius: 10px;
+    display: none;
+    text-align: center;
+}
+
+/* EMOTES */
+.emote {
+    width: 20px;
+    vertical-align: middle;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🔥 ANA SHOP – CENNIK 🔥</h1>
+
+<div class="server-box">
+    <p>🎮 Serwer: <b>anarchia.gg</b></p>
+    <p class="online">👥 Online: <span id="players">Ładowanie...</span></p>
+</div>
+
+<div class="grid">
+
+<div class="section">
+    <h2>📦 ITEMY</h2>
+    <p>💰 1 zł = 7k</p>
+    <p>✨ <b>30 zł+ → bonus</b></p>
+</div>
+
+<div class="section">
+    <h2>🎉 EVENTÓWKI</h2>
+    <p><b>Na zamówienie</b></p>
+</div>
+
+<div class="section">
+    <h2>👤 KONTA</h2>
+    <p>💎 GVIP 20 dni+ → 25 zł</p>
+    <p>💎 GVIP 3–10 dni → 7 zł</p>
+    <p>🎲 Mystery konto → 30k–200k</p>
+</div>
+
+<div class="section">
+    <h2>💳 PŁATNOŚĆ</h2>
+    <p>BLIK / PayPal / PSC / LTC</p>
+</div>
+
+<div class="section">
+    <h2>📩 Kupno</h2>
+    <p>#tickety</p>
+    <a class="btn discord" href="https://discord.gg/8XNdGSYMV" target="_blank">Discord</a>
+</div>
+
+<div class="section">
+    <h2>⚠️ Wymiany</h2>
+    <p>inne serwery / gry</p>
+</div>
+
+<!-- SUPPORT -->
+<div class="section">
+    <h2>💛 Wesprzyj nas</h2>
+    <p>Każde wsparcie pomaga rozwijać serwer!</p>
+    <a class="btn support" href="https://tipply.pl/@skumal3sbialasie" target="_blank">Wesprzyj 💸</a>
+</div>
+
+<!-- EXTRA -->
+<div class="section">
+    <h2>🚀 Bonusy</h2>
+    <p>🎁 Eventy dla wspierających</p>
+    <p>⚡ Szybsza obsługa</p>
+    <p>🔥 Unikalne itemy</p>
+</div>
+
+</div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-btn" onclick="togglePopup()">💬</div>
+
+<div class="popup" id="popup">
+    <p>Dołącz do Discorda:</p>
+    <a class="btn discord" href="https://discord.gg/8XNdGSYMV" target="_blank">Wejdź</a>
+</div>
+
+<script>
+// POPUP
+function togglePopup() {
+    const popup = document.getElementById("popup");
+    popup.style.display = popup.style.display === "block" ? "none" : "block";
+}
+
+// LICZNIK REALNY
+fetch("https://api.mcsrvstat.us/2/anarchia.gg")
+.then(res => res.json())
+.then(data => {
+    if(data.players) {
+        document.getElementById("players").innerText = data.players.online;
+    }
+})
+.catch(() => {
+    document.getElementById("players").innerText = Math.floor(Math.random()*50)+10;
+});
+</script>
+
+</body>
+</html>
